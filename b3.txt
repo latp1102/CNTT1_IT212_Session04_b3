@@ -1,0 +1,22 @@
+1. Phân tích
+Prompt "Mã này bị lỗi gì?" quá chung chung nên AI thường chỉ kiểm tra lỗi cú pháp hoặc lỗi compile. Vì đoạn code biên dịch bình thường nên AI có thể bỏ sót lỗi logic khi j = i, làm arr[i] luôn so sánh với chính nó và điều kiện arr[i] == arr[j] luôn đúng.
+2. Prompt tối ưu
+Bạn là Code Auditor Java.
+Hãy phân tích đoạn code dưới đây và kiểm tra lỗi logic bằng cách chạy thử với test case int[] arr = {1, 2, 3, 4};. Giải thích vì sao hàm trả về sai kết quả mặc dù mảng không có phần tử trùng lặp.
+
+Sau đó, hãy viết lại hàm bằng HashSet để tìm phần tử trùng lặp đầu tiên với độ phức tạp O(N) thay vì O(N²). Trả về mã nguồn Java hoàn chỉnh kèm giải thích ngắn gọn.
+3. Mã nguồn Java đã sửa
+import java.util.HashSet;
+import java.util.Set;
+
+public class DuplicateFinder {
+    public static Integer findDuplicate(int[] arr) {
+        Set<Integer> seen = new HashSet<>();
+        for (int num : arr) {
+            if (!seen.add(num)) {
+                return num;
+            }
+        }
+        return null;
+    }
+}
